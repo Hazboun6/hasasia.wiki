@@ -3,6 +3,19 @@
 
 ###  Cython Symmetric Product Optimized Function:
 ```
+import numpy as np
+cimport cython
+cimport numpy as cnp
+
+cnp.import_array()
+DTYPE = np.double  
+
+ctypedef cnp.double_t DTYPE_t
+cdef extern from "cblas.h":
+    double ddot "cblas_ddot"(int N, double *X, int incX, double *Y, int incY)
+
+@cython.boundscheck(False)
+@cython.wraparound(False)
 def matmul(cnp.ndarray[DTYPE_t, ndim=2] A,cnp.ndarray[DTYPE_t, ndim=2] B):
     cdef Py_ssize_t i,j
     cdef int rows = A.shape[0]
