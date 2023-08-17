@@ -5,7 +5,7 @@ Project to Speedup `Hasasia` using `Jax`
 * [Aug. 11 Friday 2023: Profile Data](https://github.com/Hazboun6/hasasia/wiki/Profile-Data:-Friday,-August-11th,-2023)
 * [Aug. 14 Monday 2023: Matrix Mult. and Inv. Test](https://github.com/Hazboun6/hasasia/wiki/Matrix-Mult.-&-Inv.-test:-Monday,-August-14th,-2023)
 * [Aug. 15 Tuesday 2023: Clean version of Matrix Mult. and Inv.](https://github.com/Hazboun6/hasasia/wiki/Cleaner-Matrix-Mult.-&-Inv.-Test-Data:-August-16,-2023)
-* [Aug. 16 Wednesday 2023: Cython Matrix Mult. test](https://github.com/Hazboun6/hasasia/wiki/Aug.-16-Wednesday-2023)
+* [Aug. 16 Wednesday 2023: Cython Matrix Mult. Test](https://github.com/Hazboun6/hasasia/wiki/Aug.-16-Wednesday-2023)
 
 
 
