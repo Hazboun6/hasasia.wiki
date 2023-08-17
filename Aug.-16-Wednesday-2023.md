@@ -1,4 +1,4 @@
-# Time Comparision of matrix multiplcation functions
+# Time Comparison of matrix multiplication functions
 ![Figure_2](https://github.com/Hazboun6/hasasia/assets/139923929/3fc67661-ff1e-4210-aba7-ff35e9bdd658)
 
 ###  Cython Symmetric Product Optimized Function:
