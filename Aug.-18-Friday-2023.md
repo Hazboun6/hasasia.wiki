@@ -26,4 +26,5 @@ NcalInv = jnp.linalg.inv(Ncal)
 ![colored_mem_time](https://github.com/Hazboun6/hasasia/assets/139923929/67567fe4-d2fc-46c7-af57-14a8eeebbc64)
 
 Here is a text file containing information on memory usage per line of code when computing `Ncal`:
-![meth_mem_time](https://github.com/Hazboun6/hasasia/assets/139923929/e77eb059-bf44-40ad-9bf9-432680741ab0)
+[NcalInv_mem.txt](https://github.com/Hazboun6/hasasia/files/12384504/NcalInv_mem.txt)
+
