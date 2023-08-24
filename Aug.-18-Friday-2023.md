@@ -28,3 +28,5 @@ NcalInv = jnp.linalg.inv(Ncal)
 Here is a text file containing information on memory usage per line of code when computing `Ncal`:
 [NcalInv_mem.txt](https://github.com/Hazboun6/hasasia/files/12384504/NcalInv_mem.txt)
 
+Black is the original matrix multiplication,red is original matrix multiplication with Jax, and blue is Cholesky Decomposition with Jax   
+![Figure_1](https://github.com/Hazboun6/hasasia/assets/139923929/5294d14f-77bc-4097-a8aa-0ac00e3e4684)
