@@ -9,7 +9,7 @@ Project to Speedup `Hasasia` using `Jax`
 * [Aug. 18 Friday 2023: Testing methods of Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Aug.-18-Friday-2023)
 * [Sept. 13 Wednesday 2023: Original vs Cholesky Profile Data](https://github.com/Hazboun6/hasasia/wiki/Sept.-13:-Old-vs-New-version-of-Computing-NcalInv)
 * [Sept. 26: Disk Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Sept.-26:-Disk-Matrix-Multiplication)
-
+* [Jan. 6 2023: Dask Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Jan-6th,-2024:-Continued-Disk-Matrix-Multiplcation)
 
 
 
