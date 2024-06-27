@@ -3,4 +3,89 @@ Before the start of summer term 2024, the beginning implementation of the rank r
 Attached is a PDF file that are notes walking through the derivation and how the results are used to create a inverse noise transmission function. 
 [TTM_Rank_Reduced_Formalism.pdf](https://github.com/user-attachments/files/16021943/TTM_Rank_Reduced_Formalism.pdf)
 
-The purpose of developing the ranked reduced formalism for the PTA likelihood is to reduce the computational costs required to calculate the characteristic strain of a given population of pulsars used by NANOGrav. The implementation within ```Hasasia``` is through a new Spectrum class called ```RRF_Spectrum```. The major differences between ```Spectrum``` and ```RRF_Spectrum`` are two new attributes: gamma and amp.
+The purpose of developing the ranked reduced formalism for the PTA likelihood is to reduce the computational costs required to calculate the characteristic strain of a given population of pulsars used by *NANOGrav*. The implementation within ```Hasasia``` is through a new Spectrum class called ```RRF_Spectrum```. The major differences between ```Spectrum``` and ```RRF_Spectrum``` are two new attributes: ```gamma``` and ```amp```. These attributes are used to create the red noise covariance matrix. The next major difference is how ```NcalInv``` is computed. Here is how it is computed within the method ```RRF_Spectrum```:
+```
+def NcalInv(self, full_matrix=False, return_Gtilde_Ncal=False):
+        nf = len(self.freqs)
+        #for pulsars with no red noise power
+        if self.gamma == None or self.amp == None:
+            C_rn_inv = np.zeros((2*nf, 2*nf))
+        else:
+            #creation of fourier coeffiecent covariance matrix, and computes inverse
+            C_rn_proto = self.add_red_noise_power(A=self.amp, gamma=self.gamma, vals=True)
+            C_rn_inv = np.zeros((2*nf, 2*nf))
+            C_rn_inv[::2, ::2] = np.diag(1/C_rn_proto)   #odd elements
+            C_rn_inv[1::2, 1::2] = np.diag(1/C_rn_proto) #even elements
+            del C_rn_proto
+            
+        #cholesky decomposition speed up for symmetric matrix multiplication
+        L = sl.cholesky(self.K_inv)
+        A = jnp.matmul(L, self.J)
+        del L
+        Sigma = jnp.matmul(A.T, A) + C_rn_inv 
+        del A
+        SigmaInv = np.linalg.inv(Sigma)
+        Z = jnp.matmul(SigmaInv, jnp.matmul(self.J.T, self.K_inv))
+        del SigmaInv
+
+        Gtilde = np.zeros((self.freqs.size,self.G.shape[1]),dtype='complex128')
+        Gtilde = jnp.dot(np.exp(1j*2*np.pi*self.freqs[:,np.newaxis]*self.toas),self.G)
+
+        NcalInv = self.K_inv + jnp.matmul(Z.T, jnp.matmul(Sigma, Z))   
+        del Sigma, Z
+
+        TfN = jnp.matmul(np.conjugate(Gtilde),jnp.matmul(NcalInv,Gtilde.T)) / 2
+    
+        if return_Gtilde_Ncal:
+            return np.real(TfN), Gtilde, np.linalg.inv(NcalInv)
+        elif full_matrix:
+            return np.real(TfN)
+        else:
+            return np.real(np.diag(TfN)) / get_Tspan([self])
+```
+
+Here is its original implementation in the function ```get_NcalInv```:
+```
+def get_NcalInv(psr, nf=200, fmin=None, fmax=2e-7, freqs=None,
+                exact_yr_freqs = False, full_matrix=False,
+                return_Gtilde_Ncal=False, tm_fit=True, Gmatrix=None):
+    toas = psr.toas
+    # make filter
+    T = toas.max()-toas.min()
+    f0 = 1 / T
+    if freqs is None:
+        if fmin is None:
+            fmin = f0/5
+        ff = np.logspace(np.log10(fmin), np.log10(fmax), nf,dtype='float128')
+        if exact_yr_freqs:
+            ff = np.sort(np.append(ff,[fyr,2*fyr]))
+            nf +=2
+    else:
+        nf = len(freqs)
+        ff = freqs
+
+    if tm_fit:
+        if Gmatrix is None:
+            G = G_matrix(psr.designmatrix)
+        else:
+            G = Gmatrix
+    else:
+        G = np.eye(toas.size)
+
+    Gtilde = np.zeros((ff.size,G.shape[1]),dtype='complex128')
+    #N_freqs x N_TOA-N_par
+
+    # Note we do not include factors of NTOA or Timespan as they cancel
+    # with the definition of Ncal
+    Gtilde = np.dot(np.exp(1j*2*np.pi*ff[:,np.newaxis]*toas),G)
+    # N_freq x N_TOA-N_par
+
+    TfN = jnp.matmul(np.conjugate(Gtilde),jnp.matmul(psr.K_inv,Gtilde.T)) / 2
+
+    if return_Gtilde_Ncal:
+        return np.real(TfN), Gtilde, np.linalg.inv(psr.K_inv)
+    elif full_matrix:
+        return np.real(TfN)
+    else:
+        return np.real(np.diag(TfN)) / get_Tspan([psr])
+```
