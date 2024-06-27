@@ -134,3 +134,40 @@ def K_inv(self):
 ```
 
 ## RRF Profile Code and Speed Test ##
+In order to make testing the implementation of the RRF easier, the ```enterprise.pulsar``` objects are written to an HDF5 file. Only the attributes needed for the creation of the ```Hasasia.Pulsar``` object is written to the HDF5 file. The function that writes the list of ```enterprise.pulsar``` objects to disk is called ```pulsar_entry```:
+```
+def pulsar_entry():
+    ePsrs = pulsar_class(pars, tims)
+    Tspan = hsen.get_Tspan(ePsrs)
+
+    #weird format HDF5 for list of strings
+    name_list = np.array(['X' for _ in range(kill_count)], dtype=h5py.string_dtype(encoding='utf-8'))
+    #computes all white noise covariance matrices for all the pulsars, a list of matrices
+    wn_corrs = white_corr(ePsrs)
+    #adds each white noise covariance matrix as an attribute
+    for i in range(len(ePsrs)):
+        ePsrs[i].N = wn_corrs[i]
+    
+    del wn_corrs
+
+    with h5py.File(r'/home/gourliek/11_yr_enterprise_pulsars.hdf5', 'w') as f:
+        Tspan_h5 = f.create_dataset('Tspan', (1,), float)
+        Tspan_h5[:] = Tspan
+        
+        for i in range(len(ePsrs)): 
+            hdf5_psr = f.create_group(ePsrs[i].name)
+            toas = hdf5_psr.create_dataset('toas', ePsrs[i].toas.shape, ePsrs[i].toas.dtype, data=ePsrs[i].toas)
+            toaerrs = hdf5_psr.create_dataset('toaerrs', ePsrs[i].toaerrs.shape,ePsrs[i].toaerrs.dtype, data=ePsrs[i].toaerrs)
+            phi = hdf5_psr.create_dataset('phi', (1,), float, data=ePsrs[i].phi)
+            theta = hdf5_psr.create_dataset('theta', (1,), float, data=ePsrs[i].theta)
+            designmatrix = hdf5_psr.create_dataset('designmatrix', ePsrs[i].Mmat.shape, ePsrs[i].Mmat.dtype, data=ePsrs[i].Mmat)
+            WN = hdf5_psr.create_dataset('N', ePsrs[i].N.shape, ePsrs[i].N.dtype, data=ePsrs[i].N)
+            pdist = hdf5_psr.create_dataset('pdist', (2,), float, data=ePsrs[i].pdist)
+            name_list[i] = ePsrs[i].name
+            f.flush()
+            
+        f.create_dataset('names',data =name_list)
+        del ePsrs[:]
+        f.flush()
+        gc.collect()
+```
