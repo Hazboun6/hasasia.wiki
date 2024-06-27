@@ -115,4 +115,22 @@ def get_J(psr):
     return J
 ```
 
+The quantity of ```K_inv``` is computed within the ```Pulsar.K_inv``` method:
+```
+def K_inv(self):
+        get_K_inv_mem.write(f"{self.name}\n")
+        """
+        K_inv is used later in RREF NcalInv calculation.
+        :math: (G^{T} C_{WN} G)^{-1}
+        """
+        L = sl.cholesky(self.N)          
+        A = jnp.matmul(L,self.G)
+        del L
+        K = jnp.matmul(A.T,A)
+        del A
+        self._K_inv = np.linalg.inv(K)
+        del K
+        return self._K_inv
+```
+
 ## RRF Profile Code and Speed Test ##
