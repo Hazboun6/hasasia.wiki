@@ -1,3 +1,4 @@
+## RRF Introduction and Implementation ##
 Before the start of summer term 2024, the beginning implementation of the rank reduced formalism for the PTA likelihood was unsuccessful. The first attempt of the timing model marginalization was derived incorrectly, leading to imaginary characteristic strain values. Early this week, the timing model marginalization over the Fourier coefficients was derived correctly. The analytical solution was found within the following document [here](https://arxiv.org/pdf/1202.5932). 
 
 Attached is a PDF file that are notes walking through the derivation and how the results are used to create a inverse noise transmission function. 
@@ -89,3 +90,12 @@ def get_NcalInv(psr, nf=200, fmin=None, fmax=2e-7, freqs=None,
     else:
         return np.real(np.diag(TfN)) / get_Tspan([psr])
 ```
+One will note that two new quantities are being used in ```RRF_Spectrum``` while only one new quantity being used in ```Spectrum```: ```K_inv``` and ```J```. 
+
+$K^{-1} = (G^TCG)^{-1}$
+and
+$J = G^{T}F$
+
+In ```Spectrum```, *C* is the noise covariance matrix that contains both white noise and red noise. In ```RRF_Spectrum```, *C* is just the white noise covariance matrix. Since this quantity is needed in both methods, it replaced the covariance matrix attributes in ```Pulsar```, where the property is inherited into ```Spectrum``` and ```RRF_Spectrum``` respectively.
+
+## RRF Profile Code and Speed Test ##
