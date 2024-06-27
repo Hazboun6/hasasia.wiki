@@ -1,0 +1,6 @@
+Before the start of summer term 2024, the beginning implementation of the rank reduced formalism for the PTA likelihood was unsuccessful. The first attempt of the timing model marginalization was derived incorrectly, leading to imaginary characteristic strain values. Early this week, the timing model marginalization over the Fourier coefficients was derived correctly. The analytical solution was found within the following document [here](https://arxiv.org/pdf/1202.5932). 
+
+Attached is a PDF file that are notes walking through the derivation and how the results are used to create a inverse noise transmission function. 
+[TTM_Rank_Reduced_Formalism.pdf](https://github.com/user-attachments/files/16021943/TTM_Rank_Reduced_Formalism.pdf)
+
+The purpose of developing the ranked reduced formalism for the PTA likelihood is to reduce the computational costs required to calculate the characteristic strain of a given population of pulsars used by NANOGrav. The implementation within ```Hasasia``` is through a new Spectrum class called ```RRF_Spectrum```. The major differences between ```Spectrum``` and ```RRF_Spectrum`` are two new attributes: gamma and amp.
