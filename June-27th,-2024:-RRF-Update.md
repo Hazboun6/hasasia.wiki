@@ -171,3 +171,65 @@ def pulsar_entry():
         f.flush()
         gc.collect()
 ```
+
+With this function, I can now just read from an HDF5 file to create ```Pulsar``` and ```Spectrum/RRF_Spectrum``` objects. This has saved me ~26 GB of RAM.
+
+When comparing the two methods of generating characteristic strain quantities, two functions are used. Each function goes through the process of creating ```Pulsar``` objects, then ```Spectrum``` or ```RRF_Spectrum```. Lastly, both functions compute the characteristic strains ```h_c```. The function that uses the original method is called ```array construction```:
+```
+def array_construction(ePsr, freqs):
+
+    #benchmark stuff
+    get_NcalInv_mem.write(f'Pulsar: {ePsr.name}\n')
+    corr_from_psd_mem.write(f'Pulsar: {ePsr.name}\n')
+    start_time = time.time()
+    #building red noise powerlaw using standard amplitude and gamma
+    plaw = hsen.red_noise_powerlaw(A=9e-16, gamma=13/3., freqs=freqs)
+
+    #if red noise parameters for an individual pulsar is present, add it to standard red noise
+    if ePsr.name in rn_psrs.keys():
+        Amp, gam = rn_psrs[ePsr.name]
+        plaw += hsen.red_noise_powerlaw(A=Amp, gamma=gam, freqs=freqs)  #was +=
+
+    #adding red noise components to the noise covariance matrix via power spectral density
+    ePsr.N += hsen.corr_from_psd(freqs=freqs, psd=plaw,
+                                toas=ePsr.toas[::thin])   
+    
+    #creating hasasia pulsar tobject 
+    psr = hsen.Pulsar(toas=ePsr.toas[::thin],
+                        toaerrs=ePsr.toaerrs[::thin],
+                        phi=ePsr.phi,theta=ePsr.theta, 
+                        N=ePsr.N, designmatrix=ePsr.Mmat[::thin,:])
+    
+    #setting name of hasasia pulsar
+    psr.name = ePsr.name
+
+    #enterprise pulsar is no longer needed
+    del ePsr
+    print(f"Hasasia Pulsar {psr.name} created\n")
+
+    #creates spectrum hasasia pulsar to calculate characteristic strain
+    time_hc_start = time.time()
+    spec_psr = hsen.Spectrum(psr, freqs=freqs)
+    spec_psr.name = psr.name
+
+    #hasasia pulsar no longer needed
+    del psr
+
+    #grabbing data that I want from each pulsar
+    h_c = spec_psr.h_c
+   
+    time_hc_end = time.time()
+    hc_time_file.write(f"{spec_psr.name}\t{time_hc_end - time_hc_start}\n")
+
+    name = spec_psr.name
+    del spec_psr
+
+    print(f"Hasasia Spectrum Pulsar {name} created\n")
+
+    #benchmark stuff
+    end_time = time.time()
+    time_increments.write(f"{name} {start_time-null_time} {end_time-null_time}\n")
+    print('\rPSR {0} complete\n'.format(name),end='',flush=True)
+
+    return h_c
+```  
