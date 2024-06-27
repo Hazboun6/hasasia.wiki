@@ -133,7 +133,7 @@ def K_inv(self):
         return self._K_inv
 ```
 
-## RRF Profile Code and Speed Test ##
+## RRF Profile Code ##
 In order to make testing the implementation of the RRF easier, the ```enterprise.pulsar``` objects are written to an HDF5 file. Only the attributes needed for the creation of the ```Hasasia.Pulsar``` object is written to the HDF5 file. The function that writes the list of ```enterprise.pulsar``` objects to disk is called ```pulsar_entry```:
 ```
 def pulsar_entry():
@@ -295,3 +295,5 @@ def rrf_array_construction(ePsr, freqs):
     
     return h_c
 ```
+
+## RRF Profile Results ##
