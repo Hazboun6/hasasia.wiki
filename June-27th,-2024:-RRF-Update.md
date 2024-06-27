@@ -98,4 +98,21 @@ $J = G^{T}F$
 
 In ```Spectrum```, *C* is the noise covariance matrix that contains both white noise and red noise. In ```RRF_Spectrum```, *C* is just the white noise covariance matrix. Since this quantity is needed in both methods, it replaced the covariance matrix attributes in ```Pulsar```, where the property is inherited into ```Spectrum``` and ```RRF_Spectrum``` respectively.
 
+The quantity of ```J``` is computed within the function ```get_J```:
+```
+def get_J(psr):
+    """
+    psr: hasasia spectrum pulsar
+    """
+    get_J_mem.write(f"{psr.name}\n")
+    T = psr.toas.max()-psr.toas.min()
+    nf = len(psr.freqs)
+
+    F, f = createfourierdesignmatrix_red(toas=psr.toas,nmodes=nf, Tspan=T)
+    del f   
+
+    J = psr.G.T @ F
+    return J
+```
+
 ## RRF Profile Code and Speed Test ##
