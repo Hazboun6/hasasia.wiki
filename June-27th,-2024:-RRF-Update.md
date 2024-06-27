@@ -233,3 +233,65 @@ def array_construction(ePsr, freqs):
 
     return h_c
 ```  
+
+The function that uses the RRF method is called ```rrf_array construction```:
+```
+def rrf_array_construction(ePsr, freqs):
+    
+    #benchmark stuff
+    get_NcalInv_RFF_mem.write(f'Pulsar: {ePsr.name}\n')
+    hc_time_start = time.time()
+    start_time = time.time()
+        
+    #creating hasasia pulsar tobject 
+    psr = hsen.Pulsar(toas=ePsr.toas[::thin],
+                        toaerrs=ePsr.toaerrs[::thin],
+                        phi=ePsr.phi,theta=ePsr.theta, 
+                        N=ePsr.N, designmatrix=ePsr.Mmat[::thin,:])
+    
+    
+    #setting name of hasasia pulsar
+    psr.name = ePsr.name
+    #calling this first so it doesn't have to be computed during h_c callup
+    _ = psr.K_inv
+    #extra variable needed for benchmarking
+
+    #enterprise pulsar is no longer needed
+    del ePsr
+    print(f"Hasasia Pulsar {psr.name} created\n")
+    #spectra_entry(psr)
+    hc_time_start = time.time()
+    
+    #if red noise parameters for an individual pulsar is present, add it to standard red noise
+    if psr.name in rn_psrs.keys():
+        Amp, gam = rn_psrs[psr.name]
+        #creates spectrum hasasia pulsar to calculate characteristic straing
+        spec_psr = hsen.RRF_Spectrum(psr, amp = Amp, gamma = gam, freqs=freqs)
+        spec_psr.name = psr.name
+    
+    else:
+        #creates spectrum hasasia pulsar to calculate characteristic straing
+        spec_psr = hsen.RRF_Spectrum(psr, freqs=freqs)
+        spec_psr.name = psr.name
+    
+    #hasasia pulsar no longer needed
+    del psr
+
+    #grabbing wanted data
+    h_c = spec_psr.h_c
+
+    hc_time_end = time.time()
+    name = spec_psr.name
+    del spec_psr
+   
+    hc_RRF_time_file.write(f"RRF{name}\t{hc_time_end-hc_time_start}\n")
+
+    print(f"Hasasia Spectrum RRF Pulsar {name} created\n")
+
+    #benchmark stuff
+    end_time = time.time()
+    time_increments.write(f" RRF{name} {start_time-null_time} {end_time-null_time}\n")
+    print('\rPSR RRF {0} complete\n'.format(name),end='',flush=True)
+    
+    return h_c
+```
