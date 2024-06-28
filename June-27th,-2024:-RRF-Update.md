@@ -295,6 +295,3 @@ def rrf_array_construction(ePsr, freqs):
     
     return h_c
 ```
-
-## Sensitivity Curve Results ##
-
