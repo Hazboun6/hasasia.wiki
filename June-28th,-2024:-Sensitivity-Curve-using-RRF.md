@@ -71,6 +71,7 @@ def hsen_creation(ePsr, freqs):
     del ePsr
     print(f"Hasasia Pulsar {psr.name} created\n")
 ```
+
 ```
 def hsen_creation_rrf(ePsr):
     """creation of hasasia pulsar, then saves result into HDF5 file. 
@@ -96,6 +97,7 @@ def hsen_creation_rrf(ePsr):
     del ePsr
     print(f"Hasasia RRF Pulsar {psr.name} created\n")
 ```
+
 ```
 def hsen_spectra_creation(freqs, names)->list:
     """Creation of hasasia spectrum pulsars 
@@ -134,6 +136,8 @@ def hsen_spectra_creation(freqs, names)->list:
             time_increments.write(f" RRF{name} {start_time-null_time} {end_time-null_time}\n")
             spectras.append(spec_psr)
     return spectras
+```
+
 ```
 def hsen_spectra_creation_rrf(freqs, names)->list:
     """Creation of hasasia spectrum pulsars using RRF
