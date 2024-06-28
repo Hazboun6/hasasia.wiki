@@ -182,3 +182,63 @@ def hsen_spectra_creation_rrf(freqs, names)->list:
             spectras.append(spec_psr)
     return spectras
 ```
+
+This is the order of the execution:
+```
+if __name__ == '__main__':
+    null_time = time.time()
+    Null_time_file.write(f'{null_time}\n')
+    ###################################################
+    kill_count =  34 #max is 34 for 11yr dataset
+    thin = 1
+    ###################################################
+    #lists for plotting sensitivity curves
+    spectra_list = []
+    spectra_list_r = []
+    names_list = [] 
+    fyr = 1/(365.25*24*3600)
+ 
+    #read time data for profiling
+    with cProfile.Profile() as pr:
+        psr_list, pars, tims, noise, rn_psrs = yr_11_data()
+        ##################################################
+        #IF you need to re-create enterprise pulsars
+        #enterprise_entry()
+        #exit()
+        ##################################################
+        
+        with h5py.File(r'/home/gourliek/11_yr_enterprise_pulsars.hdf5', 'r') as f:
+            #memory map to hdf5 file
+            Tspan_pt = f['Tspan']
+            names_pt = f['names']
+
+            #disk to memory
+            Tspan = Tspan_pt[:][0]
+            names = names_pt[:]
+
+            freqs = np.logspace(np.log10(1/(5*Tspan)),np.log10(2e-7),200)
+
+            #converting byte strings to strings. This is how I could write list of strings to hdf5
+            for i in range(kill_count):
+                names_list.append(names[i].decode('utf-8'))
+
+            #this will loop through every pulsar created from HDF5 file
+            #hasasia_write()
+            spectra_list_r = hsen_spectra_creation_rrf(freqs, names_list)
+            ng11yr_rrf_sc = hsen.GWBSensitivityCurve(spectra_list_r)
+            ng11yr_rrf_dsc = hsen.DeterSensitivityCurve(spectra_list_r)
+            rrf_sc_hc = ng11yr_rrf_sc.h_c
+            rrf_sc_freqs = ng11yr_rrf_sc.freqs
+            rrf_dsc_hc = ng11yr_rrf_dsc.h_c
+            rrf_dsc_freqs = ng11yr_rrf_dsc.freqs
+            del ng11yr_rrf_sc, ng11yr_rrf_dsc, spectra_list_r
+
+            spectra_list = hsen_spectra_creation(freqs, names_list)
+            ng11yr_sc = hsen.GWBSensitivityCurve(spectra_list)
+            ng11yr_dsc = hsen.DeterSensitivityCurve(spectra_list)
+            sc_hc = ng11yr_sc.h_c
+            sc_freqs = ng11yr_sc.freqs
+            dsc_hc = ng11yr_dsc.h_c
+            dsc_freqs = ng11yr_dsc.freqs
+            del ng11yr_sc, ng11yr_dsc, spectra_list
+```
