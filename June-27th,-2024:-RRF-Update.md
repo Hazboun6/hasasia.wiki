@@ -297,4 +297,4 @@ def rrf_array_construction(ePsr, freqs):
 ```
 
 ## Sensitivity Curve Results ##
-![GWB_h_c](https://github.com/Hazboun6/hasasia/assets/139923929/4c8cce1e-1580-4cc0-b49e-a21a51093890)
+
