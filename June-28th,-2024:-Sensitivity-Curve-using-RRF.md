@@ -246,3 +246,8 @@ if __name__ == '__main__':
             dsc_freqs = ng11yr_dsc.freqs
             del ng11yr_sc, ng11yr_dsc, spectra_list
 ```
+
+## Speed Test of NcalInv Calculation ##
+In order to test the relative speeds of the computational methods, the time it takes to compute ```NcalInv``` was used as a parameter. Specifically, this data is the change in time before and after the computation of ```NcalInv```. The computation is forced with the call-up ```_ = self.NcalInv```. This test was iterated 10 times and here is the average result:
+![Screenshot from 2024-06-28 21-13-20](https://github.com/Hazboun6/hasasia/assets/139923929/82c127f6-dde8-4611-b4fa-78f003b21c59)
+
