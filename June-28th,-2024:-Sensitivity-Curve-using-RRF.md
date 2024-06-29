@@ -251,4 +251,8 @@ if __name__ == '__main__':
 In order to test the relative speeds of the computational methods, the time it takes to compute ```NcalInv``` was used as a parameter. Specifically, this data is the change in time before and after the computation of ```NcalInv```. The computation is forced with the call-up ```_ = self.NcalInv```. This test was iterated 10 times and here is the average result:
 ![Screenshot from 2024-06-28 21-13-20](https://github.com/Hazboun6/hasasia/assets/139923929/82c127f6-dde8-4611-b4fa-78f003b21c59)
 
+Here is the folder for where the data for this plot comes from. The data shown under the text files *NcalInv_time.txt* and *NcalInv_time_RRF.txt*.
+[new_34.zip](https://github.com/user-attachments/files/16038743/new_34.zip)
+
+
 Overall, it appears that on average, RRF method does take longer, slightly, than the original method for computing ```NcalInv```. This is not a surprise considering that the requirements for computing ```NcalInv``` involves more matrix multiplication and one more inversion compared to the original method. What must be noted is that for injections of realizations of SMBHB populations, only the ```Hsen.Spectrum``` object needs to be re-computed for RRF method compared to the original method. This is where the method will benefit. Not only is the time for computation relatively similar, but the entire covariance matrix for a PTA data is static. 
