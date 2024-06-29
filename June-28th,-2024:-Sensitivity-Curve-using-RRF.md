@@ -256,3 +256,9 @@ Here is the folder for where the data for this plot comes from. The data shown u
 
 
 Overall, it appears that on average, RRF method does take longer, slightly, than the original method for computing ```NcalInv```. This is not a surprise considering that the requirements for computing ```NcalInv``` involves more matrix multiplication and one more inversion compared to the original method. What must be noted is that for injections of realizations of SMBHB populations, only the ```Hsen.Spectrum``` object needs to be re-computed for RRF method compared to the original method. This is where the method will benefit. Not only is the time for computation relatively similar, but the entire covariance matrix for a PTA data is static. 
+
+## Next Steps ##:
+- Read papers on how to incorporate error analysis on Sensitivity Curves
+- Look into implementation of ```dask``` and ```jax.jit``` and caching quantities
+- Attempt creation of Sensitivity Curves for 12.5 yr dataset
+- Attempt creation of Sensitivity Curves for 15 yr dataset using GPUs on Rogue and Santiam
