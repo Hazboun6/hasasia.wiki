@@ -85,7 +85,7 @@ As we can see, it is a insignificant change to save the tracers onto disk, both 
 Last, lets compare it with the baseline, no jit. To do this, I will comment out the partial decorator. Here are the results:
 
 **No Jax Jit**
-![Screenshot from 2024-07-17 13-38-02](https://github.com/user-attachments/assets/ecfca609-f524-4e7d-9d47-1a7528993782)
-![mem_time](https://github.com/user-attachments/assets/7e6c606d-c107-471e-82a4-30fcff66dadb)
-![time_bar](https://github.com/user-attachments/assets/a7b37573-e419-45f0-9060-856807d6c100)
-[Profile_Data_nojaxjit.zip](https://github.com/user-attachments/files/16273361/Profile_Data_nojaxjit.zip)
+![Screenshot from 2024-07-17 13-45-26](https://github.com/user-attachments/assets/582fd1a5-62bb-4607-bbc0-f56a56358d79)
+![mem_time](https://github.com/user-attachments/assets/de721877-6050-46c4-884b-a670b03a953b)
+![time_bar](https://github.com/user-attachments/assets/306819bb-806b-4806-a236-4c27ae7e62b0)
+[Profile_Data_nojaxjit.zip](https://github.com/user-attachments/files/16273418/Profile_Data_nojaxjit.zip)
