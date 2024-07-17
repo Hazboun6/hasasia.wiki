@@ -13,7 +13,7 @@ Now, `jax.jit` will trace the selected function for future compilation of the XL
 The second issue I had with `jax.jit` is that it is poorly integrated within class methods. An external library called `equinox` was required to use jit within class methods. Many modifications were required to use jit within class methods because the requirement that the function needed to be pure. This means that quantities had to be immutable, and any changes to class attributes had to be performed by creating an entirely new class object, inheriting all attributes of the previous object except the changed attribute, and then changing that specific attribute. 
 
 My first attempt at integrating `jax.jit` involving making modifications of class methods and taking into account of static arguements. Here is an example of what was implemented within the class `RRF_Spectrum`:
-'''
+```python
 class RRF_Spectrum(eqx.Module):
     """Class to encode the spectral information for a single pulsar for use in Rank Reduced Formalism.
 
@@ -316,8 +316,9 @@ class RRF_Spectrum(eqx.Module):
         plots.
         """
         self = replace(self, _psd_prefit = self._psd_prefit + noise) 
-'''
-
-
+```
+Attached here are the two modified python scripts that implement this use of jax within classs methods. Note that it is extremely slow to the point where this process was ditched as an implementation of `jax.jit`.
+* [profile_test_jax_jit.txt](https://github.com/user-attachments/files/16272218/profile_test_jax_jit.txt)
+* [sensitivity_jax_jit.txt](https://github.com/user-attachments/files/16272220/sensitivity_jax_jit.txt)
 
  
