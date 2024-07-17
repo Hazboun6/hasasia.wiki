@@ -58,6 +58,9 @@ from jax.experimental.compilation_cache import compilation_cache as cc
 cc.set_cache_dir("/tmp/jax_cache")
 ```
 
-The following plots are the first execution of the modified code, before the tracers were written onto disk:
+The following plots are the first execution of the modified code, before the tracers were written onto disk, along with profile data folder:
+![Screenshot from 2024-07-17 13-09-48](https://github.com/user-attachments/assets/19aeff4e-7618-459a-bcac-72a389d7ee80)
+![mem_time](https://github.com/user-attachments/assets/d2dd842f-95e7-4955-a6a7-3876d9d1d2b0)
+[Profile_Data.zip](https://github.com/user-attachments/files/16272980/Profile_Data.zip)
 
 
