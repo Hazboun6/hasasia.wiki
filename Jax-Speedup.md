@@ -12,6 +12,7 @@ Project to Speedup `Hasasia` using `Jax`
 * [Jan. 6 2023: Dask Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Jan-6th,-2024:-Continued-Disk-Matrix-Multiplcation)
 * [June 27 2024: RRF First Udate](https://github.com/Hazboun6/hasasia/wiki/June-27th,-2024:-RRF-Update)
 * [June 28 2024: Sensitivity-Curve-using-RRF](https://github.com/Hazboun6/hasasia/wiki/June-28th,-2024:-Sensitivity-Curve-using-RRF)
+* [July 15 2024: Implementation of jax jit version 1](https://github.com/Hazboun6/hasasia/wiki/July-15th-2024:-Experimentation-of-Jax-Jit-version-1)
 
 
 
