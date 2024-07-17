@@ -74,7 +74,7 @@ The following plots are the second execution of the modified code, after the tra
 ![time_bar](https://github.com/user-attachments/assets/104502ab-d24a-40ab-871f-9c39614e7478)
 [Profile_Data_with_JaxCache.zip](https://github.com/user-attachments/files/16273090/Profile_Data_with_JaxCache.zip)
 
-As we can see, it is a insignificant change to save the tracers onto disk, both in terms of time and memory, but now lets look at just implementing no tracers and seeing if jitizing the function improves the efficiency in any way. To do this, I will comment out the commands responsible for saving the tracers to disk, and commenting out the partial decorator. Here are the results:
+As we can see, it is a insignificant change to save the tracers onto disk, both in terms of time and memory, but now lets look at just implementing no tracers and seeing if jitizing the function improves the efficiency in any way. To do this, I will comment out the commands responsible for saving the tracers to disk. Here are the results:
 
 **Jax Jit no Tracer**
 ![Screenshot from 2024-07-17 13-30-32](https://github.com/user-attachments/assets/f8e6915c-7936-4d2f-beb1-f9e4e3666293)
@@ -82,3 +82,10 @@ As we can see, it is a insignificant change to save the tracers onto disk, both 
 ![time_bar](https://github.com/user-attachments/assets/69b6b63a-fb99-4fde-8102-3850e0f3c20f)
 [Profile_Data_jit_notrace.zip](https://github.com/user-attachments/files/16273294/Profile_Data_jit_notrace.zip)
 
+Last, lets compare it with the baseline, no jit. To do this, I will comment out the partial decorator. Here are the results:
+
+**No Jax Jit**
+![Screenshot from 2024-07-17 13-38-02](https://github.com/user-attachments/assets/ecfca609-f524-4e7d-9d47-1a7528993782)
+![mem_time](https://github.com/user-attachments/assets/7e6c606d-c107-471e-82a4-30fcff66dadb)
+![time_bar](https://github.com/user-attachments/assets/a7b37573-e419-45f0-9060-856807d6c100)
+[Profile_Data_nojaxjit.zip](https://github.com/user-attachments/files/16273361/Profile_Data_nojaxjit.zip)
