@@ -89,3 +89,7 @@ Last, lets compare it with the baseline, no jit. To do this, I will comment out 
 ![mem_time](https://github.com/user-attachments/assets/de721877-6050-46c4-884b-a670b03a953b)
 ![time_bar](https://github.com/user-attachments/assets/306819bb-806b-4806-a236-4c27ae7e62b0)
 [Profile_Data_nojaxjit.zip](https://github.com/user-attachments/files/16273418/Profile_Data_nojaxjit.zip)
+
+## Conclusion ##
+
+The only speedups that jax will have will be in terms of GPU usage within its module `jax.numpy`. The use of `jax.jit` is not only not beneficial, but increases memory usage due to the additional of XLA compilation and addition of tracers. 
