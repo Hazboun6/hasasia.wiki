@@ -62,9 +62,10 @@ The following plots are the first execution of the modified code, before the tra
 ![Screenshot from 2024-07-17 13-09-48](https://github.com/user-attachments/assets/19aeff4e-7618-459a-bcac-72a389d7ee80)
 ![mem_time](https://github.com/user-attachments/assets/d2dd842f-95e7-4955-a6a7-3876d9d1d2b0)
 [Profile_Data.zip](https://github.com/user-attachments/files/16272980/Profile_Data.zip)
+![time_bar](https://github.com/user-attachments/assets/b7fc6537-8152-4a13-a0fc-06c9d137bc31)
 
 The following plots are the second execution of the modified code, after the tracers were written onto disk, and the program has the ability to access the tracers on the disk, along with profile data folder and the tracer folder itself:
 ![Screenshot from 2024-07-17 13-15-50](https://github.com/user-attachments/assets/322dd081-1a9a-47d1-9e03-955ea61e90a4)
 ![mem_time](https://github.com/user-attachments/assets/9a4fc98e-8715-404e-8fab-d805dd3d57da)
 ![time_bar](https://github.com/user-attachments/assets/104502ab-d24a-40ab-871f-9c39614e7478)
-
+[Profile_Data_with_JaxCache.zip](https://github.com/user-attachments/files/16273090/Profile_Data_with_JaxCache.zip)
