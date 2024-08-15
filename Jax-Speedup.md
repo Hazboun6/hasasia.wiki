@@ -10,7 +10,7 @@ Project to Speedup `Hasasia` using `Jax`
 * [Sept. 13 Wednesday 2023: Original vs Cholesky Profile Data](https://github.com/Hazboun6/hasasia/wiki/Sept.-13:-Old-vs-New-version-of-Computing-NcalInv)
 * [Sept. 26: Disk Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Sept.-26:-Disk-Matrix-Multiplication)
 * [Jan. 6 2023: Dask Matrix Mult.](https://github.com/Hazboun6/hasasia/wiki/Jan-6th,-2024:-Continued-Disk-Matrix-Multiplcation)
-* [June 27 2024: RRF First Udate](https://github.com/Hazboun6/hasasia/wiki/June-27th,-2024:-RRF-Update)
+* [June 27 2024: RRF First Update](https://github.com/Hazboun6/hasasia/wiki/June-27th,-2024:-RRF-Update)
 * [June 28 2024: Sensitivity-Curve-using-RRF](https://github.com/Hazboun6/hasasia/wiki/June-28th,-2024:-Sensitivity-Curve-using-RRF)
 * [July 15 2024: Implementation of jax jit version 1](https://github.com/Hazboun6/hasasia/wiki/July-15th-2024:-Experimentation-of-Jax-Jit-version-1)
 * [July 17 2024: Experimentation of Jax Jit version 2](https://github.com/Hazboun6/hasasia/wiki/July-17-2024:-Experimentation-of-Jax-Jit-version-2)
