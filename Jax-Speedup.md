@@ -14,7 +14,7 @@ Project to Speedup `Hasasia` using `Jax`
 * [June 28 2024: Sensitivity-Curve-using-RRF](https://github.com/Hazboun6/hasasia/wiki/June-28th,-2024:-Sensitivity-Curve-using-RRF)
 * [July 15 2024: Implementation of jax jit version 1](https://github.com/Hazboun6/hasasia/wiki/July-15th-2024:-Experimentation-of-Jax-Jit-version-1)
 * [July 17 2024: Experimentation of Jax Jit version 2](https://github.com/Hazboun6/hasasia/wiki/July-17-2024:-Experimentation-of-Jax-Jit-version-2)
-* [August 15 2024: Successful derivation of RRF](https://github.com/Hazboun6/hasasia/wiki/August-15-2024:-Successful-Implementation-of-RRF-within-12.5yr-PTA)
+* [August 15 2024: Successful derivation of RRF](https://github.com/Hazboun6/hasasia/wiki/August-6-2024:-Successful-Implementation-of-RRF-within-12.5yr-PTA)
 
 
 
